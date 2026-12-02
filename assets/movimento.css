@@ -1,0 +1,25 @@
+/* Movimento próprio do site modelo: montagem por rolagem, aviso de demonstração, seta, impressão.
+   Transição entre páginas, entrada na rolagem e inclinação vêm do web-lab (page-transition, reveal-on-scroll, image-tilt).
+   --ease vale para tudo; --duration fica sem valor no :root para cada peça do web-lab manter o próprio tempo
+   (transição 300ms, entrada 600ms, inclinação 400ms). Tudo respeita prefers-reduced-motion. */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+
+/* WhatsApp flutuante não pisca na troca de página */
+.wa{view-transition-name:whatsapp}
+
+/* montagem por rolagem */
+.montagem .mont-item{transition:opacity .3s}
+.montagem.rolando .mont-item{opacity:.35}
+.montagem.rolando .mont-item.on{opacity:1}
+.montagem .parte{transition:filter .3s}
+@media (min-width:1021px){.montagem{min-height:calc(100vh - 76px);display:grid;align-items:center}}
+
+/* aviso de demonstração */
+.aviso-demo{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);padding:14px 20px;font-size:14.5px;max-width:min(92vw,460px);text-align:center;opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.aviso-demo.on{opacity:1;transform:translate(-50%,0)}
+
+/* botão com seta que anda */
+.seta::after{content:"→";display:inline-block;transition:translate .25s var(--ease)}
+.seta:hover::after{translate:4px 0}
+
+@media print{.topo,header,.wa,.band,.demo{display:none}}
