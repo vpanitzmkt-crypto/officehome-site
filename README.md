@@ -7,8 +7,8 @@ HTML, CSS e JS, sem framework. Páginas: Início (`index.html`), Sobre, Soluçõ
 ## O que falta para publicar
 
 - Publicar no domínio atual, officehome.com.br. O acesso ao domínio e à hospedagem é pedido à diretora.
-- Ativar o formulário de orçamento e o WhatsApp, que estavam inativos na demonstração. O número de WhatsApp vem da diretora.
-- Trocar as imagens ilustrativas pelas fotos reais das obras, que também vêm da diretora.
+- ~~Ativar o formulário de orçamento e o WhatsApp~~: feito em 03/12/2026. WhatsApp (11) 93488-4999; o formulário abre o pedido preenchido no WhatsApp (`assets/js/orcamento.js`) e manda `form_submit` ao dataLayer. Para receber também por e-mail, falta um serviço de formulário (ex.: Formspree) com conta da Office Home.
+- Fotos reais das obras: entraram em 03/12/2026 (`assets/obras`). Ainda ficam fotos de banco no topo da home e em algumas páginas internas.
 - Validar com a diretora os textos que entraram como proposta: missão, valores e os textos das páginas.
 - Montar o rastreio com o gestor de mídia paga: o código da campanha nos links, e cada formulário e cada clique no WhatsApp contando como resultado. Os anúncios só ligam depois disso.
 

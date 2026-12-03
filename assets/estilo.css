@@ -265,14 +265,15 @@ input,select,textarea{width:100%;font-family:var(--sans);font-size:16px;font-wei
 input:disabled,select:disabled,textarea:disabled{cursor:not-allowed;opacity:.75}
 textarea{min-height:100px;resize:none}
 .form-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:start}
-form.inativo{background:#fff;border:1px solid var(--linha);padding:34px}
+form.inativo,form.form-orc{background:#fff;border:1px solid var(--linha);padding:34px}
 form .aviso{font-size:12.5px;letter-spacing:.06em;background:var(--papel-2);color:var(--taupe-escuro);padding:10px 14px;margin-bottom:20px;font-weight:500}
 form .campos{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 form .campos .full{grid-column:1/-1}
-form .btn{width:100%;justify-content:center;opacity:.55;cursor:not-allowed}
+form .btn{width:100%;justify-content:center}
+form.inativo .btn{opacity:.55;cursor:not-allowed}
 .dados{display:grid;gap:18px;margin-top:24px}
 .dados b{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--taupe)}
-@media(max-width:900px){.form-grid{grid-template-columns:1fr}form .campos{grid-template-columns:1fr}form.inativo{padding:24px}}
+@media(max-width:900px){.form-grid{grid-template-columns:1fr}form .campos{grid-template-columns:1fr}form.inativo,form.form-orc{padding:24px}}
 
 /* rodapé */
 footer{background:var(--tinta);color:#D3D0C2;padding:64px 0 26px;font-size:14.5px}
@@ -320,3 +321,8 @@ a.obra img{transition:transform .6s var(--ease)}a.obra:hover img{transform:scale
 .lb-cont{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#E7E5DA;font-size:13px;letter-spacing:.18em}
 @media(max-width:700px){.lb-palco{padding:56px 12px}.lb-ant,.lb-prox{display:none}}
 .galeria .g-item.larga{grid-column:span 2}
+.form-orc .invalido{border-color:#9B3B2A;background:#FCF3F1}
+.form-erro{color:#9B3B2A;font-size:14px;margin:0 0 12px}
+.form-nota{font-size:13px;color:var(--cinza);margin-top:12px;text-align:center}
+.form-ok{margin-top:16px;padding:14px 16px;background:var(--papel-2);color:var(--taupe-escuro);font-size:14.5px}
+.form-ok a{text-decoration:underline}
