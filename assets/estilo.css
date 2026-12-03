@@ -326,3 +326,4 @@ a.obra img{transition:transform .6s var(--ease)}a.obra:hover img{transform:scale
 .form-nota{font-size:13px;color:var(--cinza);margin-top:12px;text-align:center}
 .form-ok{margin-top:16px;padding:14px 16px;background:var(--papel-2);color:var(--taupe-escuro);font-size:14.5px}
 .form-ok a{text-decoration:underline}
+.topo a{color:var(--areia)}.topo a:hover{text-decoration:underline}
