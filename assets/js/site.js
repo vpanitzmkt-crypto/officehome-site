@@ -42,7 +42,10 @@
     clearTimeout(aviso._t);
     aviso._t = setTimeout(function () { aviso.classList.remove('on'); }, 3400);
   }
+  // WhatsApp da Office Home: (11) 93488-4999
+  var WA = 'https://wa.me/5511934884999?text=' + encodeURIComponent('Olá! Vim pelo site da Office Home e quero um orçamento de piso elevado.');
   document.querySelectorAll('[data-whatsapp]').forEach(function (el) {
+    if (!demo && el.getAttribute('href') === '#') { el.href = WA; el.target = '_blank'; el.rel = 'noopener'; }
     el.addEventListener('click', function (e) { if (demo) { e.preventDefault(); avisa(); } });
   });
 
