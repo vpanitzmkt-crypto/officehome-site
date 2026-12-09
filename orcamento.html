@@ -60,11 +60,12 @@
       <div><label for="c">Cidade da obra *</label><input id="c" name="cidade" autocomplete="address-level2" required placeholder="Ex.: São Paulo"></div>
       <div><label for="a">Área aproximada (m²)</label><input id="a" name="area" inputmode="numeric" placeholder="Ex.: 1.200"></div>
       <div><label for="w">Seu WhatsApp *</label><input id="w" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(00) 00000-0000"></div>
+      <div class="full"><label for="em">Seu e-mail *</label><input id="em" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="voce@empresa.com.br"></div>
       <div class="full"><label for="m">Sobre a obra</label><textarea id="m" name="mensagem" placeholder="Prazo, altura do piso, tipo de placa"></textarea></div>
     </div>
     <p class="form-erro" id="form-erro" role="alert" hidden></p>
     <button class="btn btn-cheio" type="submit" data-cta="orcamento_form">Enviar pedido de orçamento</button>
-    <p class="form-nota">O pedido abre no WhatsApp da Office Home, já preenchido. É só tocar em enviar. * Campos obrigatórios.</p>
+    <p class="form-nota">O pedido chega à equipe comercial da Office Home e abre no WhatsApp, já preenchido. É só tocar em enviar. * Campos obrigatórios.</p>
     <div class="form-ok" id="form-ok" role="status" hidden><b>Pedido pronto.</b> Se o WhatsApp não abriu, <a id="form-ok-link" href="https://wa.me/5511934884999" target="_blank" rel="noopener">toque aqui para enviar</a> ou ligue para (11) 2076-3884.</div>
   </form>
 </div></section>
@@ -89,6 +90,7 @@
 <script src="assets/web-lab/reveal-on-scroll.js" defer></script>
 <script src="assets/web-lab/image-tilt.js" defer></script>
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/captura.js" defer></script>
 <script src="assets/js/orcamento.js" defer></script>
 </body>
 </html>

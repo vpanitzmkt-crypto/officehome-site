@@ -1,5 +1,5 @@
 // Formulário de orçamento: confere os campos, monta o pedido e abre o WhatsApp da Office Home já preenchido.
-// Também avisa o GTM (dataLayer: form_submit) para contar o pedido como resultado da campanha.
+// Também avisa o GTM (dataLayer: form_submit) e manda o pedido ao webhook do Make pela captura.js (window.Lead), com as UTMs.
 (function () {
   'use strict';
   var f = document.getElementById('form-orc');
@@ -31,7 +31,7 @@
     var faltam = [];
     var primeiro = null;
     [].forEach.call(f.querySelectorAll('[required]'), function (el) {
-      var vazio = !el.value.trim() || (el === tel && el.value.replace(/\D/g, '').length < 10);
+      var vazio = !el.value.trim() || (el === tel && el.value.replace(/\D/g, '').length < 10) || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()));
       el.classList.toggle('invalido', vazio);
       if (vazio) { el.setAttribute('aria-invalid', 'true'); faltam.push(f.querySelector('label[for="' + el.id + '"]').textContent.replace(' *', '')); primeiro = primeiro || el; }
       else el.removeAttribute('aria-invalid');
@@ -48,12 +48,13 @@
     if (v('empresa')) linhas.push('Empresa: ' + v('empresa'));
     linhas.push('Perfil: ' + v('perfil'), 'Cidade da obra: ' + v('cidade'));
     if (v('area')) linhas.push('Área aproximada: ' + v('area') + ' m²');
-    linhas.push('WhatsApp: ' + v('whatsapp'));
+    linhas.push('WhatsApp: ' + v('whatsapp'), 'E-mail: ' + v('email'));
     if (v('mensagem')) linhas.push('Sobre a obra: ' + v('mensagem'));
     if (origem) linhas.push('', 'Origem: ' + origem);
     var url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(linhas.join('\n'));
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'form_submit', form_id: 'orcamento', perfil: v('perfil'), cidade: v('cidade'), page_path: location.pathname });
+    if (window.Lead) window.Lead.enviar({ origem_clique: 'formulario_orcamento', nome: v('nome'), telefone: v('whatsapp'), email: v('email'), empresa_cliente: v('empresa'), cidade: v('cidade'), mensagem: linhas.join('\n') });
     okLink.href = url; ok.hidden = false;
     var w = window.open(url, '_blank');
     if (w) w.opener = null; else location.href = url;
