@@ -2,10 +2,12 @@
   'use strict';
   var WEBHOOK = 'https://hook.us1.make.celonis.com/vcs9n87xr931166nc55uqcrbb6nch37b'; // colar aqui a URL do webhook do Make (ex.: https://hook.us2.make.com/xxxx)
   var FONTE = 'Office Home';
-  var PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
+  var PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
   var K_ORIGEM = 'oh_origem', K_CONTATO = 'oh_contato', VALIDADE = 90 * 864e5;
   var demo = document.documentElement.hasAttribute('data-demo');
   window.dataLayer = window.dataLayer || [];
+
+
 
 
   function ler(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
@@ -18,6 +20,8 @@
     return d;
   }
   function emailOk(t) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(t || '').trim()); }
+
+
 
 
   // ---------- origem da visita: chegada com campanha sobrescreve; sem campanha, guarda só a primeira entrada
@@ -35,6 +39,8 @@
   })();
 
 
+
+
   function origem() {
     var s = ler(K_ORIGEM) || {}, o = {};
     PARAMS.forEach(function (p) { o[p] = s[p] || ''; });
@@ -42,6 +48,8 @@
     o.referrer = s.referrer || '';
     return o;
   }
+
+
 
 
   // ---------- envio: sempre as mesmas colunas, na mesma ordem, para a planilha
@@ -53,15 +61,40 @@
       fonte: FONTE,
       origem_clique: d.origem_clique || '',
       nome: (d.nome || '').trim(),
-      telefone: d.telefone || '',
+      empresa: (d.empresa || d.empresa_cliente || '').trim(),
+      perfil: (d.perfil || '').trim(),
+      cidade_da_obra: (d.cidade || '').trim(),
+      area_aproximada: (d.area || '').trim(),
+      whatsapp: d.whatsapp || d.telefone || '',
       email: (d.email || '').trim(),
-      empresa_cliente: (d.empresa_cliente || '').trim(),
+      sobre_a_obra: d.mensagem || '',
+      telefone: d.telefone || d.whatsapp || '',
+      empresa_cliente: (d.empresa || d.empresa_cliente || '').trim(),
       cidade: (d.cidade || '').trim(),
       mensagem: d.mensagem || '',
       pagina: location.origin + location.pathname
     };
     Object.keys(o).forEach(function (k) { reg[k] = o[k]; });
+    var locale = (navigator.language || '').split('-');
+    reg.Pais_do_usuario = locale[1] || '';
+    reg.Regiao_do_usuario = '';
+    reg.Cidade_do_usuario = '';
+    reg.UTM_Source = o.utm_source || '';
+    reg.UTM_Medium = o.utm_medium || '';
+    reg.UTM_Campaign = o.utm_campaign || '';
+    reg.UTM_Id = o.utm_id || '';
+    reg.UTM_Term = o.utm_term || '';
+    reg.UTM_Content = o.utm_content || '';
+    reg.IP_do_usuario = d.IP_do_usuario || '';
+    reg.Data_da_conversao = agora.toISOString();
+    reg.Dispositivo = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop';
+    reg.Referral_Source = document.referrer || '';
+    reg.URL = location.href;
+    reg.Id_da_pagina = d.Id_da_pagina || location.pathname;
+    reg.Id_do_formulario = d.Id_do_formulario || d.form_id || d.origem_clique || '';
     reg.data_iso = agora.toISOString();
+
+
 
 
     gravar(K_CONTATO, { nome: reg.nome, telefone: reg.telefone, email: reg.email });
@@ -72,16 +105,21 @@
     if (!WEBHOOK || demo) { if (window.console) console.info('[captura] webhook não configurado; contato não enviado', reg); return false; }
     var corpo = new URLSearchParams();
     Object.keys(reg).forEach(function (k) { corpo.append(k, reg[k]); });
-    try { if (navigator.sendBeacon && navigator.sendBeacon(WEBHOOK, corpo)) return true; } catch (e) { /* segue */ }
     try { fetch(WEBHOOK, { method: 'POST', body: corpo, mode: 'no-cors', keepalive: true }); return true; } catch (e) { return false; }
   }
+
+
 
 
   window.Lead = { enviar: enviar, origem: origem, fonte: FONTE, mascara: mascara, emailOk: emailOk, contato: function () { return ler(K_CONTATO) || {}; } };
 
 
+
+
   // ---------- pop-up antes do WhatsApp
   var cap = null, destino = '', clique = '', voltaFoco = null;
+
+
 
 
   function monta() {
@@ -121,6 +159,8 @@
   }
 
 
+
+
   function abre(href, origemClique) {
     if (!cap) monta();
     destino = href; clique = origemClique;
@@ -137,12 +177,16 @@
   }
 
 
+
+
   function fecha() {
     if (!cap || cap.hidden) return;
     cap.hidden = true;
     document.documentElement.classList.remove('cap-aberto');
     if (voltaFoco && voltaFoco.focus) voltaFoco.focus();
   }
+
+
 
 
   function conclui(e) {
@@ -158,6 +202,8 @@
     erro.hidden = true;
 
 
+
+
     var url = new URL(destino, location.href);
     var texto = url.searchParams.get('text') || ('Olá! Vim pelo site da ' + FONTE + ' e quero um orçamento de piso elevado.');
     if (!el.site.value) {
@@ -169,6 +215,8 @@
     var w = window.open(final, '_blank');
     if (w) w.opener = null; else location.href = final;
   }
+
+
 
 
   // todo link de WhatsApp passa pelo pop-up (sem JS, o link abre o WhatsApp direto)
